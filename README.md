@@ -63,6 +63,7 @@ flowchart TB
 | [`wp2-big-data-flows/`](wp2-big-data-flows/) | **WP2** · Big data flows: edge processing and on-chain integrity | O2 | Python · Solidity | ✅ Prototype + tests + experiments |
 | [`wp4-trust-auditing/`](wp4-trust-auditing/) | **WP4** · Trust & auditing: identity-based encryption with distributed key servers, self-judging data authentication, zero-knowledge birth-certificate proofs | O4 | Python · Solidity | ✅ Prototype + tests + benchmarks |
 | [`integration/`](integration/) | **Integration demo**: one twin through WP2 → WP4 → WP1 → WP3, with an independent audit of the evidence chain | O1–O4 | Python · Hardhat | ✅ Step 6 |
+| [`extended-experiments/`](extended-experiments/) | **Extended experiments**: multi-seed data-layer study, tamper trials, six-mechanism financing comparison with ablations, inspection game | O2–O4 | Python | ✅ Scripts + results + figures |
 | [`docs/`](docs/) | Getting started, architecture, tutorials, glossary | — | Markdown | ✅ Step 6 |
 
 Each folder is self-contained, with its own README, install steps and tests.
@@ -94,7 +95,7 @@ timeline
 ## 👥 Team
 
 - **Dr. Seyed Mojtaba Hosseini Bamakan**, MSCA Postdoctoral Fellow (Principal Investigator), Department of Business Management, Masaryk University · [Google Scholar](https://scholar.google.com/citations?user=YqXUN0AAAAAJ&hl=en&oi=ao)
-- **Prof. Ahad Zareravasan**, Supervisor, Department of Business Management, Masaryk University
+- **Assoc. Prof. Ahad Zareravasan**, Supervisor, Department of Business Management, Masaryk University
 
 ## 📚 Publications
 

@@ -95,11 +95,18 @@ describe("DataAuthenticator (self-judging data authentication, T4.2)", function 
       expect((await auth.batches(TWIN, 0)).root).to.equal(tree.root);
     });
 
-    it("needs a configured threshold", async function () {
+    it("needs a configured threshold with intersecting quorums (2t > n)", async function () {
       const { auth, sign, mask, keys } = await loadFixture(deployed);
       await auth.addSigner(TWIN, keys[0].pk1, keys[0].pk2, keys[0].pop);
       const s = sign(0, ethers.id("x"), [0]);
       await expect(auth.submitBatch(TWIN, 0, ethers.id("x"), mask([0]), s.sig, s.apk2)).to.be.revertedWithCustomError(auth, "InvalidThreshold");
+      // 1-of-2 is configured but does not intersect (2t <= n): two disjoint quorums could accept conflicting roots
+      await auth.addSigner(TWIN, keys[1].pk1, keys[1].pk2, keys[1].pop);
+      await auth.setThreshold(TWIN, 1);
+      await expect(auth.submitBatch(TWIN, 0, ethers.id("x"), mask([0]), s.sig, s.apk2)).to.be.revertedWithCustomError(auth, "InvalidThreshold");
+      await auth.setThreshold(TWIN, 2);
+      const both = sign(0, ethers.id("x"), [0, 1]);
+      await expect(auth.submitBatch(TWIN, 0, ethers.id("x"), mask([0, 1]), both.sig, both.apk2)).to.emit(auth, "BatchAuthenticated");
     });
   });
 

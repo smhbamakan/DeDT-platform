@@ -22,3 +22,6 @@ python pilot/insilico_experiment.py # 128 simulated participants, vote vs DTVF, 
 python pilot/calibrate.py           # sensitivity + D3.2 simulation re-run with estimated parameters
 python pilot/figs_c.py
 ```
+
+> The `recalibration` block of `calibration.json` uses the D3.2 simulation. The same re-run with the later
+> model is in [`extended-experiments/results/financing.json`](../../extended-experiments/results/financing.json).

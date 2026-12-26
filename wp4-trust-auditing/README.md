@@ -117,7 +117,7 @@ sequenceDiagram
 * **Constant-size evidence.** One 64-byte signature per batch, whatever the number of signers. Public keys live in G1 so the contract can add them (`0x06`); the caller supplies the G2 aggregate, which is checked within the same pairing equation:
   `e(σ + γ·apk₁, g₂) = e(H(m) + γ·g₁, apk₂)` with `γ = H(σ, apk₁, apk₂, H(m))`.
 * **Rogue-key resistance.** Each signer proves possession of its key at registration; [`test_crypto.py`](tests/test_crypto.py) shows the forgery that would succeed without it.
-* **Accountability.** With threshold `t > n/2`, any two accepted quorums share a signer, so a conflicting history always names a culprit.
+* **Accountability.** `submitBatch` enforces `2t > n`, so any two accepted quorums share a signer and a conflicting history always names a culprit. The check costs 252 gas per batch.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/wp4-batch-gas-dark.png">
@@ -208,7 +208,7 @@ The Hardhat tests call `python -m dedt_trust.cli` with the real chain ID and con
 | Contract | Lines | Bytecode | Coverage (lines / branches) |
 |---|---:|---:|---|
 | [`BN254.sol`](chain/contracts/BN254.sol) (library) | 106 | — | 100 % / 61 % (precompile-failure branches) |
-| [`DataAuthenticator.sol`](chain/contracts/DataAuthenticator.sol) | 206 | 7,227 B | 100 % / 87 % |
+| [`DataAuthenticator.sol`](chain/contracts/DataAuthenticator.sol) | 206 | 7,285 B | 100 % / 87 % |
 | [`BirthCertificateRegistry.sol`](chain/contracts/BirthCertificateRegistry.sol) | 150 | 5,174 B | 100 % / 84 % |
 | [`KeyServerRegistry.sol`](chain/contracts/KeyServerRegistry.sol) | 51 | 3,589 B | 100 % / 90 % |
 
