@@ -129,7 +129,8 @@ contract DataAuthenticator is ReentrancyGuard {
     ) external {
         Feed storage f = feeds[twinId];
         if (f.frozen) revert FeedFrozen();
-        if (f.threshold == 0) revert InvalidThreshold();
+        // quorum intersection: 2t > n, so two accepted quorums always share a signer
+        if (f.threshold == 0 || 2 * uint256(f.threshold) <= f.signerCount) revert InvalidThreshold();
         if (root == bytes32(0)) revert EmptyRoot();
         if (batches[twinId][seq].root != bytes32(0)) revert AlreadySubmitted();
         if (signers & f.revoked != 0 || _popcount(signers) < f.threshold) revert InvalidSignerSet();
