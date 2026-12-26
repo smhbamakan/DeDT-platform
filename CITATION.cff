@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "DeDT Platform: Blockchain-powered Digital Twins Platform to Foster Trust, Transparency, and Collaboration"
+authors:
+  - family-names: "Hosseini Bamakan"
+    given-names: "Seyed Mojtaba"
+    affiliation: "Masaryk University"
+    orcid: "https://orcid.org/0000-0001-5862-2222"
+repository-code: "https://github.com/smhbamakan/DeDT-platform"
+license: MIT

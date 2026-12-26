@@ -153,6 +153,10 @@ A single Python process — reordering, detection, aggregation, hashing and Merk
 
 Detection is deterministic: it fails only if keccak-256 has a collision.
 
+### Multi-seed results
+
+E2, E4 and E6 above use single runs. [`extended-experiments/`](../extended-experiments/) repeats them with 10–20 seeds and 200 tamper trials for each of seven attacks. At k = 4.5 the first-difference detector reaches F1 0.879 (mean of 20 seeds). Permuting readings *within* a batch is not detected, by design: the Merkle root commits to the set of readings, and each reading carries its own sequence number.
+
 ---
 
 ## 🚀 Quick start
